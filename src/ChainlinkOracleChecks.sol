@@ -26,7 +26,7 @@ contract SecureChainlinkOracle {
         try primaryPriceFeed.latestRoundData() {
             (
                 uint80 roundId,
-                uint256 answer,
+                int256 answer,
                 uint256 startedAt,
                 uint256 updatedAt,
                 uint80 answeredInRound
@@ -42,7 +42,7 @@ contract SecureChainlinkOracle {
             try secondaryPriceFeed.latestRoundData() {
                 (
                     uint80 roundId,
-                    uint256 answer,
+                    int256 answer,
                     uint256 startedAt,
                     uint256 updatedAt,
                     uint80 answeredInRound
