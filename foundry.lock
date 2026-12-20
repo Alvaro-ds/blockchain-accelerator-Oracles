@@ -10,5 +10,11 @@
       "name": "v1.18.0",
       "rev": "429be6ed31a005436cf769b5919680a53d3cefac"
     }
+  },
+  "lib\\pyth-sdk-solidity": {
+    "tag": {
+      "name": "v2.2.0",
+      "rev": "11d6bcfc2e56885535a9a8e3c8417847cb20be14"
+    }
   }
 }
