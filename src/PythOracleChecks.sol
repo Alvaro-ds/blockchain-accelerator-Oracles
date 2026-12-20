@@ -24,7 +24,7 @@ contract PythOracle {
      */
     function getLatestPrice(bytes[] calldata updateData) public payable returns (int64 price, uint64 conf, int32 expo) {
         updatePrice(updateData); // @audit Update Pyth's data
-        PythStructs.Price memory priceData = pyth.getEmaPriceNoOlderThan(priceId, MAX_AGE_SECONDS); // @audit Safe method to get not staled prices
+        PythStructs.Price memory priceData = pyth.getPriceNoOlderThan(priceId, MAX_AGE_SECONDS); // @audit Safe method to get not staled prices
         _validatePrice(priceData.price, priceData.conf, priceData.expo);
         return (priceData.price, priceData.conf, priceData.expo);
     }
