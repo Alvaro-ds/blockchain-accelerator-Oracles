@@ -20,26 +20,18 @@ contract ChainlinkOracle {
      * Returns the latest price
      */
     function getLatestPrice() public view returns (int256) {
-        (
-            ,
-            int256 price,
-
-            ,
-            ,
-        ) = priceFeed.latestRoundData(); // @audit Do NOT use .latestAnswer()
+        (, int256 price,,,) = priceFeed.latestRoundData(); // @audit Do NOT use .latestAnswer()
         return price;
     }
 
     /**
-     * Returns additional data: round ID, timestamp, etc.   
-     */    
-    function getRoundData() public view returns(
-        uint80 roundId,
-        int256 price,
-        uint256 startedAt,
-        uint256 updatedAt,
-        uint80 answeredInRound
-    ) {
+     * Returns additional data: round ID, timestamp, etc.
+     */
+    function getRoundData()
+        public
+        view
+        returns (uint80 roundId, int256 price, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound)
+    {
         return priceFeed.latestRoundData();
     }
 }

@@ -17,7 +17,7 @@ contract PythOracle {
     }
 
     /**
-     * Returns the latest price (with ipdate logic handled externally) 
+     * Returns the latest price (with ipdate logic handled externally)
      */
     function getLatestPrice() public view returns (int64 price, uint64 conf, int32 expo) {
         PythStructs.Price memory priceData = pyth.getPriceUnsafe(priceId);
@@ -28,7 +28,7 @@ contract PythOracle {
      * Submits a price update (must provide valid updateData from off-chain)
      */
     function updatePrice(bytes[] calldata updateData) external payable {
-        uint fee = pyth.getUpdateFee(updateData);
+        uint256 fee = pyth.getUpdateFee(updateData);
         require(msg.value >= fee, "Insufficient fee sent");
         pyth.updatePriceFeeds{value: fee}(updateData);
     }

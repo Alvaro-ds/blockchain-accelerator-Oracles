@@ -20,7 +20,7 @@ contract PythOracle {
     }
 
     /**
-     * Returns the latest price (with update logic handled externally) 
+     * Returns the latest price (with update logic handled externally)
      */
     function getLatestPrice(bytes[] calldata updateData) public payable returns (int64 price, uint64 conf, int32 expo) {
         updatePrice(updateData); // @audit Update Pyth's data
@@ -33,7 +33,7 @@ contract PythOracle {
      * Submits a price update (must provide valid updateData form off-chain)
      */
     function updatePrice(bytes[] calldata updateData) public payable {
-        uint fee = pyth.getUpdateFee(updateData);
+        uint256 fee = pyth.getUpdateFee(updateData);
         require(msg.value >= fee, "Insufficient fee sent");
         pyth.updatePriceFeeds{value: fee}(updateData);
     }
@@ -42,11 +42,10 @@ contract PythOracle {
     function _validatePrice(int64 price, uint64 confidence, int32 expo) internal pure {
         require(price > 0, "Oracle: invalid price"); // @audit Price must be positive
 
-        require(expo >= MIN_ACCEPTABLE_EXPO, "Oracle: invalid expo"); // @audit Expo must be within acceptable range (not lower than -18) 
+        require(expo >= MIN_ACCEPTABLE_EXPO, "Oracle: invalid expo"); // @audit Expo must be within acceptable range (not lower than -18)
         // 3. Confidence interval too wide or 0 (halted feed)
         require(
-            confidence > 0 &&
-            uint256(uint64(_abs(price))) * 1e4 / uint256(uint64(confidence)) > MIN_CONFIDENCE_RATIO,
+            confidence > 0 && uint256(uint64(_abs(price))) * 1e4 / uint256(uint64(confidence)) > MIN_CONFIDENCE_RATIO,
             "Oracle: untrusted price"
         );
     }
